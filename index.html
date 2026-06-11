@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jeliel & Vitória</title>
+
+<link rel="icon" type="image/x-icon" href="https://www.netflix.com/favicon.ico">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#000;
+font-family:'Poppins',sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+background:linear-gradient(to bottom,rgba(0,0,0,.9),transparent);
+}
+
+.logo{
+font-family:'Bebas Neue',sans-serif;
+font-size:3rem;
+color:#E50914;
+letter-spacing:2px;
+}
+
+.hero{
+height:100vh;
+position:relative;
+background:
+linear-gradient(to top,#000 10%,transparent 60%),
+linear-gradient(to bottom,#000 0%,transparent 20%),
+url('img/foto.jpeg');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:flex-end;
+padding:30px;
+}
+
+.hero-content{
+max-width:550px;
+margin-bottom:50px;
+}
+
+.netflix-series{
+font-size:1.8rem;
+font-weight:600;
+letter-spacing:6px;
+margin-bottom:10px;
+}
+
+.netflix-series span{
+color:#E50914;
+font-size:3rem;
+font-weight:bold;
+}
+
+.nome{
+font-family:'Caveat',cursive;
+font-size:5rem;
+line-height:0.9;
+margin-bottom:20px;
+}
+
+.info{
+display:flex;
+gap:20px;
+font-weight:600;
+margin-bottom:15px;
+flex-wrap:wrap;
+}
+
+.descricao{
+font-size:1rem;
+line-height:1.7;
+color:#ddd;
+margin-bottom:25px;
+}
+
+.botoes{
+display:flex;
+gap:10px;
+}
+
+.play{
+background:white;
+color:black;
+border:none;
+padding:12px 28px;
+border-radius:5px;
+font-weight:600;
+font-size:1rem;
+cursor:pointer;
+transition: background 0.2s;
+}
+
+.play:hover {
+background: rgba(255,255,255,0.8);
+}
+
+.more{
+background:rgba(109,109,110,.7);
+color:white;
+border:none;
+padding:12px 28px;
+border-radius:5px;
+font-weight:600;
+font-size:1rem;
+cursor:pointer;
+transition: background 0.2s;
+}
+
+.more:hover {
+background: rgba(109,109,110,.9);
+}
+
+/* SEÇÕES DE FILMES (NETFLIX CAROUSEL) */
+.categorias-container {
+padding: 0 40px 50px 40px;
+margin-top: -30px;
+position: relative;
+z-index: 10;
+display: flex;
+flex-direction: column;
+gap: 40px;
+}
+
+.categoria {
+position: relative;
+}
+
+.categoria h2 {
+font-size: 1.4rem;
+margin-bottom: 15px;
+font-weight: 600;
+color: #fff;
+transition: color 0.3s;
+}
+
+.categoria h2:hover {
+color: #E50914;
+cursor: pointer;
+}
+
+/* Wrapper do Carrossel */
+.carrossel-wrapper {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.galeria {
+display: flex;
+gap: 12px;
+overflow-x: auto;
+padding: 15px 0;
+scroll-behavior: smooth;
+width: 100%;
+align-items: center;
+}
+
+.galeria img {
+width: 200px;
+height: 280px;
+object-fit: cover;
+border-radius: 6px;
+transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+cursor: pointer;
+flex-shrink: 0;
+display: block;
+margin: 0 auto;
+}
+
+/* Efeito Netflix */
+.galeria img:hover {
+transform: scale(1.12);
+box-shadow: 0px 15px 30px rgba(0,0,0,0.8);
+z-index: 5;
+}
+
+.galeria::-webkit-scrollbar {
+display: none;
+}
+.galeria {
+-ms-overflow-style: none;  
+scrollbar-width: none;  
+}
+
+/* SETAS DE NAVEGAÇÃO */
+.seta {
+position: absolute;
+background: rgba(0, 0, 0, 0.5);
+color: white;
+border: none;
+font-size: 2.5rem;
+height: 280px;
+width: 45px;
+cursor: pointer;
+z-index: 10;
+opacity: 0;
+transition: opacity 0.3s, background 0.3s;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 4px;
+}
+
+.carrossel-wrapper:hover .seta {
+opacity: 1;
+}
+
+.seta:hover {
+background: rgba(0, 0, 0, 0.8);
+font-size: 3rem;
+}
+
+.seta-esquerda {
+left: -35px;
+}
+
+.seta-direita {
+right: -35px;
+}
+
+/* ESTILO DO CORAÇÃO FLUTUANTE AO CLICAR */
+.coracao-clique {
+position: fixed;
+color: #E50914;
+font-size: 2.5rem;
+pointer-events: none;
+z-index: 10000;
+animation: subirCoracao 0.8s ease-out forwards;
+text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+@keyframes subirCoracao {
+0% {
+opacity: 1;
+transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+}
+50% {
+transform: translate(-50%, -100%) scale(1.2) rotate(-15deg);
+}
+100% {
+opacity: 0;
+transform: translate(-50%, -150%) scale(1) rotate(15deg);
+}
+}
+
+/* PLAYER ESTILO NETFLIX */
+#videoContainer{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.97);
+z-index:9999;
+justify-content:center;
+align-items:center;
+}
+
+#videoContainer video{
+width:90%;
+max-width:1100px;
+border-radius:12px;
+}
+
+.fechar{
+position:absolute;
+top:20px;
+right:30px;
+background:none;
+border:none;
+color:white;
+font-size:40px;
+cursor:pointer;
+}
+
+/* MODAL DE INFO DINÂMICO */
+.modal-info {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.75);
+backdrop-filter: blur(8px);
+z-index: 9999;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.modal-content {
+background: #181818;
+max-width: 650px;
+width: 100%;
+border-radius: 10px;
+position: relative;
+box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.7);
+overflow: hidden;
+animation: fadin 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes fadin {
+from { opacity: 0; transform: scale(0.85); }
+to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+padding: 30px 30px 10px 30px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.modal-header h2 {
+font-family: 'Caveat', cursive;
+font-size: 3.5rem;
+color: #E50914;
+}
+
+.fechar-modal {
+background: #181818;
+border: 2px solid white;
+color: white;
+font-size: 16px;
+width: 36px;
+height: 36px;
+border-radius: 50%;
+cursor: pointer;
+display: flex;
+justify-content: center;
+align-items: center;
+transition: 0.2s;
+}
+
+.fechar-modal:hover {
+background: white;
+color: black;
+}
+
+.modal-body {
+padding: 10px 30px 40px 30px;
+max-height: 70vh;
+overflow-y: auto;
+}
+
+.modal-body::-webkit-scrollbar {
+width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+background: #333;
+border-radius: 4px;
+}
+
+.texto-romantico {
+font-size: 1.1rem;
+line-height: 1.8;
+color: #e5e5e5;
+text-align: justify;
+}
+
+.texto-romantico p {
+margin-bottom: 15px;
+}
+
+.modal-footer-info {
+margin-top: 25px;
+display: flex;
+gap: 15px;
+font-size: 0.9rem;
+color: #aaa;
+border-top: 1px solid #333;
+padding-top: 15px;
+}
+
+.modal-footer-info span {
+color: #46d369;
+font-weight: bold;
+}
+
+/* RODAPÉ ESTILO NETFLIX */
+.rodape-dedicatoria {
+padding: 40px 20px;
+text-align: center;
+background: #000;
+border-top: 2px solid #141414;
+color: #757575;
+font-size: 0.9rem;
+letter-spacing: 1px;
+}
+
+.rodape-dedicatoria p {
+margin-bottom: 8px;
+}
+
+.rodape-dedicatoria .amor {
+color: #E50914;
+font-family: 'Caveat', cursive;
+font-size: 1.8rem;
+display: block;
+margin-top: 5px;
+letter-spacing: 0px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">NETFLIX</div>
+</div>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="netflix-series">
+<span>N</span>SÉRIE
+</div>
+
+<div class="nome">
+Jeliel e Vitória
+</div>
+
+<div class="info">
+<div>❤️ TOP 1</div>
+<div>29 DE JUNHO</div>
+<div>TEMPORADA 1</div>
+</div>
+
+<div class="descricao">
+Como escritor, Jeliel sempre soube criar histórias incríveis, mas nenhuma delas se compara à que começou no dia 29 de junho de 2025. Ao lado de Vitória, descobriu que o melhor capítulo não se escreve sozinho: é vivido a dois, entre risadas, sonhos e um amor que cresce a cada página.
+</div>
+
+<div class="botoes">
+
+<button class="play" onclick="mostrarVideo()">
+▶ Play
+</button>
+
+<button class="more" onclick="abrirModal('principal', event)">
+ⓘ Info
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<main class="categorias-container">
+
+    <div class="categoria">
+        <h2>Populares no momento: Nossos Momentos ❤️</h2>
+        <div class="carrossel-wrapper">
+            <button class="seta seta-esquerda" onclick="scrollCarrossel(this, -1)">‹</button>
+            <div class="galeria">
+                <img src="img/vivi.jpeg" onclick="abrirModal('vivi', event)">
+                <img src="img/melhor.jpeg" onclick="abrirModal('liel', event)">
+                <img src="img/jeliel.jpeg" onclick="abrirModal('jeliel', event)">
+                <img src="img/vi.jpeg" onclick="abrirModal('vi', event)">
+                <img src="img/foto.jpeg" onclick="abrirModal('foto', event)">
+                <img src="img/esse.jpeg" onclick="abrirModal('esse', event)">
+                <img src="img/liel.jpeg" onclick="abrirModal('esse', event)">
+            </div>
+            <button class="seta seta-direita" onclick="scrollCarrossel(this, 1)">›</button>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>Romance 💌​</h2>
+        <div class="carrossel-wrapper">
+            <button class="seta seta-esquerda" onclick="scrollCarrossel(this, -1)">‹</button>
+            <div class="galeria">
+                <img src="img/1dia.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/nosdois.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/nosdois2.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/mepedindo.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/fofo.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/amor.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/romantico.jpeg" onclick="abrirModal('comedia', event)">
+            </div>
+            <button class="seta seta-direita" onclick="scrollCarrossel(this, 1)">›</button>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>Aventura & Viagens: Explorando o Mundo Juntos 🗺️</h2>
+        <div class="carrossel-wrapper">
+            <button class="seta seta-esquerda" onclick="scrollCarrossel(this, -1)">‹</button>
+            <div class="galeria">
+                <img src="img/praia.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/praia2.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/barco.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/aventura.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/aventura2.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/portajeliel.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/porta.jpeg" onclick="abrirModal('aventura', event)">
+                <img src="img/carro.jpeg" onclick="abrirModal('aventura', event)">
+            </div>
+            <button class="seta seta-direita" onclick="scrollCarrossel(this, 1)">›</button>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>Para Maratonar 🎬​</h2>
+        <div class="carrossel-wrapper">
+            <button class="seta seta-esquerda" onclick="scrollCarrossel(this, -1)">‹</button>
+            <div class="galeria">
+                <img src="img/coelho.jpeg" onclick="abrirModal('comida', event)">
+                <img src="img/pizza.jpeg" onclick="abrirModal('comida', event)">
+                <img src="img/mascara.jpeg" onclick="abrirModal('comida', event)">
+                <img src="img/deoculos.jpeg" onclick="abrirModal('comida', event)">
+                <img src="img/engracado.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/humor.jpeg" onclick="abrirModal('comedia', event)">
+                <img src="img/rir.jpeg" onclick="abrirModal('comedia', event)">
+            </div>
+            <button class="seta seta-direita" onclick="scrollCarrossel(this, 1)">›</button>
+        </div>
+    </div>
+
+</main>
+
+<footer class="rodape-dedicatoria">
+    <p>© 2026 Originais Netflix do Coração. Todos os direitos reservados.</p>
+    <span class="amor">dedicado ao jeliel , meu amor</span>
+</footer>
+
+<div id="videoContainer">
+<button class="fechar" onclick="fecharVideo()">✕</button>
+<video id="videoPlayer" controls autoplay>
+<source src="img/meuvideo.mp4" type="video/mp4">
+</video>
+</div>
+
+<div id="infoModal" class="modal-info" onclick="fecharModalFora(event)">
+<div class="modal-content">
+<div class="modal-header">
+<h2 id="modalTitulo">Nossa História</h2>
+<button class="fechar-modal" onclick="fecharModal()">✕</button>
+</div>
+<div class="modal-body">
+<div class="texto-romantico" id="modalTexto"></div>
+<div class="modal-footer-info">
+<div><span id="modalMatch">99% de afinidade</span></div>
+<div>2026</div>
+<div>A+ (Livre para todos os corações)</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+
+// PLAYER DE VÍDEO
+function mostrarVideo(){
+document.getElementById("videoContainer").style.display = "flex";
+document.getElementById("videoPlayer").play();
+}
+
+function fecharVideo(){
+let video = document.getElementById("videoPlayer");
+video.pause();
+video.currentTime = 0;
+document.getElementById("videoContainer").style.display = "none";
+}
+
+// LÓGICA DO CARROSSEL DE SETAS
+function scrollCarrossel(botao, direcao) {
+    const wrapper = botao.parentElement;
+    const galeria = wrapper.querySelector('.galeria');
+    const scrollAmount = galeria.clientWidth * 0.75;
+    galeria.scrollBy({
+        left: scrollAmount * direcao,
+        behavior: 'smooth'
+    });
+}
+
+// BANCO DE TEXTOS CRIATIVOS
+const textosModal = {
+    principal: {
+        titulo: "Jeliel & Vitória",
+        match: "100% Amor",
+        texto: "<p><b>Gênero:</b> Romance, Comédia e Aventura.<br><b>Estreia:</b> 29 de junho de 2025.<br><b>Classificação:</b> Livre para amar sem limites.</p><p><b>Sinopse extra:</b> Esta é a única série que eu nunca quero terminar. Obrigada por ser o protagonista da minha vida e por escrever comigo os capítulos mais lindos que já vivi. Te amo hoje, amanhã e em todas as próximas temporadas. ❤️</p>"
+    },
+    vivi: {
+        titulo: "A Protagonista",
+        match: "100% Amor",
+        texto: "<p>Olha para esse sorriso! Você é a razão dos meus melhores pensamentos e a dona do papel principal no filme da minha vida. Te amo! 🥰</p>"
+    },
+    liel: {
+        titulo: "O Fã Número 1",
+        match: "98% Bobo Apaixonado",
+        texto: "<p>Aqui está o cara mais sortudo do mundo, simplesmente porque tem você ao lado dele todos os dias. 👨‍💻❤️</p>"
+    },
+    jeliel: {
+        titulo: "Nós Dois",
+        match: "Feitos um para o outro",
+        texto: "<p>Quando estamos juntos, o resto do mundo desaparece. Cada foto nossa guarda a memória de um abraço que eu nunca quero soltar.</p>"
+    },
+    vi: {
+        titulo: "Meu Porto Seguro",
+        match: "Conexão Máxima",
+        texto: "<p>Amo cada detalhe em você. Minha melhor companhia, minha cúmplice de todas as horas.</p>"
+    },
+    foto: {
+        titulo: "O Começo de Tudo",
+        match: "Destino Garantido",
+        texto: "<p>Relembrar nossos momentos me dá a certeza absoluta de que escolheria você mil vezes, em todas as vidas possíveis.</p>"
+    },
+    esse: {
+        titulo: "Episódio Especial",
+        match: "Momentos Inesquecíveis",
+        texto: "<p>Cada dia ao seu lado é uma cena que guardo no fundo do meu coração. Obrigado por ser exatamente quem você é! ✨</p>"
+    },
+    comedia: {
+        titulo: "Bastidores & Erros de Gravação",
+        match: "99.9% Risadas",
+        texto: "<p>Dizem que o amor de verdade é aquele que nos faz rir até a barriga doer. Nossas palhaçadas, piadas internas e caretas são a melhor parte do nosso dia a dia! 🤪😂</p>"
+    },
+    aventura: {
+        titulo: "Indiana Jones Casal Edition",
+        match: "Prontos para o Mundo",
+        texto: "<p>Não importa o destino, desde que seja segurando a sua mão. Cada lugar que conhecemos juntos vira o cenário perfeito para nossa história de aventura! 🗺️✈️</p>"
+    },
+    comida: {
+        titulo: "Críticos Gastronômicos",
+        match: "Fome Infinita",
+        texto: "<p>O maior mistério das nossas vidas: 'O que vamos comer hoje?'. Entre pizzas, lanches e doces, engordar e ser feliz do seu lado é o meu passatempo predileto! 🍕🍔🍩</p>"
+    }
+};
+
+// FUNÇÃO PARA CRIAR EFEITO DE CORAÇÃO FLUTUANTE NO CLIQUE
+function criarCoracaoClique(event) {
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao-clique");
+    coracao.innerHTML = "❤️";
+    
+    coracao.style.left = `${event.clientX}px`;
+    coracao.style.top = `${event.clientY}px`;
+    
+    document.body.appendChild(coracao);
+    
+    setTimeout(() => {
+        coracao.remove();
+    }, 800);
+}
+
+// ABRIR MODAL DINÂMICO
+function abrirModal(chave, event){
+    if (event) {
+        criarCoracaoClique(event);
+    }
+
+    const dados = textosModal[chave] || textosModal['principal'];
+    
+    document.getElementById("modalTitulo").innerText = dados.titulo;
+    document.getElementById("modalTexto").innerHTML = dados.texto;
+    document.getElementById("modalMatch").innerText = dados.match;
+    
+    setTimeout(() => {
+        document.getElementById("infoModal").style.display = "flex";
+    }, 150);
+}
+
+function fecharModal(){
+    document.getElementById("infoModal").style.display = "none";
+}
+
+function fecharModalFora(event) {
+    if(event.target.id === "infoModal") {
+        fecharModal();
+    }
+}
+
+</script>
+
+</body>
+</html>
